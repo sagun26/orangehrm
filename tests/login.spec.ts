@@ -5,5 +5,6 @@ test('valid login', async ({ page }) => {
   const loginPage = new LoginPage(page);
   await loginPage.open();
   await loginPage.login('Admin', 'admin123');
-  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
+  await expect(page).toHaveURL(/dashboard/);
+  await expect(page.getByText('Dashboard', { exact: true }).first()).toBeVisible();
 });
